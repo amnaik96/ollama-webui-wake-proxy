@@ -1,0 +1,29 @@
+---
+services:
+  wakecheck:
+    build: ./wakecheck
+    container_name: wakecheck
+    restart: unless-stopped
+    network_mode: host  # needs host networking to send the WOL packet
+    environment:
+      REMOTE_IP: ${REMOTE_IP}  
+      REMOTE_PORT: ${REMOTE_PORT} 
+      MAC_ADDRESS: ${MAC_ADDRESS}
+      TZ: ${TZ}
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx-ollama-proxy
+    restart: unless-stopped
+    ports:
+      - "11435:11001"  # 11435 is the port to which Open WebUI will point
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    extra_hosts:  # adds the host network to this container so it can talk to wakecheck
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - wakecheck
+
+# To do a full rebuild if wakecheck.py changes: docker compose up -d --build --force-recreate
