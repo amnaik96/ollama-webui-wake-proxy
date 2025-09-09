@@ -59,8 +59,6 @@ def wakecheck():
         send_magic_packet(MAC_ADDRESS)
         if is_port_open(REMOTE_IP, REMOTE_PORT, timeout=2):
             logger.info(f"Target {REMOTE_IP}:{REMOTE_PORT} is now awake.")
-            # post to ntfy 
-            requests.post("https://ntfy.local.amnserv.xyz/VADER_STATUS", data="VADER woken up for LLM query".encode(encoding='utf-8'))
             return jsonify({"status": "woke up"}), 200  # returns out of the while loop once the host wakes up
         else:
             time.sleep(8)
@@ -74,8 +72,6 @@ def wakecheck():
     logger.warning(
         f"Timeout: Target {REMOTE_IP}:{REMOTE_PORT} did not wake within {CHECK_TIMEOUT}s"
     )
-    # post to ntfy 
-    requests.post("https://ntfy.local.amnserv.xyz/VADER_STATUS", data="VADER failed to wake (Attempted for LLM query)".encode(encoding='utf-8'))
     return jsonify({"status": "timeout waiting for wake"}), 503
 
 
