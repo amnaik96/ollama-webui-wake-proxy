@@ -9,6 +9,7 @@ services:
       REMOTE_IP: ${REMOTE_IP}  
       REMOTE_PORT: ${REMOTE_PORT} 
       MAC_ADDRESS: ${MAC_ADDRESS}
+      INIT_COOLDOWN: ${INIT_COOLDOWN}
       TZ: ${TZ}
 
   nginx:
